@@ -5,9 +5,8 @@ settlement) · **Status** provisional; see `requests/RF-006.md`
 
 Selected under the disconfirmation rule, as the counterpart to RF-001. Both are
 wrongful arrests in which an AI output reached a charging decision. In RF-001
-the system was accurate and the law did not reach. Here the system was wrong
-and the law, through settlement, did. A scheme that coded both the same way would
-not be measuring anything.
+the system's output was accurate and the law did not reach. Here the system
+returned the wrong man and the law, through settlement, did.
 
 This is the second law-enforcement record, which is the limit the spread rule
 allows at six records. A third eligible case is logged in `DEFERRED.md`.
@@ -31,20 +30,22 @@ allows at six records. A third eligible case is logged in `DEFERRED.md`.
   two young daughters, and held about 30 hours. Charges were dropped.
 - The complaint alleged the warrant application omitted information showing
   that the face recognition result and the lineup were unreliable.
-- Settlement entered 28 June 2024; the court retained jurisdiction to enforce it
-  for four years. Detroit paid $300,000, as reported. Terms include:
+- Settlement entered 28 June 2024 by stipulated dismissal; the court retained
+  jurisdiction to enforce it for four years. Detroit paid $300,000, as
+  reported. Terms include:
   - no arrest, and no lineup, based on a face recognition lead alone; a lead
     plus a lineup identification cannot alone support a warrant;
-  - documented independent evidence and two supervisors' sign-off;
-  - forms recording probe-image quality and how many other photos of the
-    identified person were searched but not returned, provided to prosecutors
+  - sign-off on a face recognition lead by two examiners and a supervisor, and
+    a supervisor's confirmation of an independent basis before any lineup;
+  - documentation of probe-image quality and of how many other images of the
+    same individual exist in the database searched, provided to prosecutors
     when charges are filed;
   - lineup rules: no reuse of the flagged photo, witnesses not told face
     recognition was used, confidence statements, sequential presentation;
   - training on face recognition's higher misidentification rates for people
-    of color;
-  - an audit of cases since 2017 in which face recognition was used to obtain a
-    warrant.
+    with darker skin tones;
+  - an audit of arrests or warrants from 22 February 2017 through 10 August 2023
+    in which face recognition was used.
 
 ## Coding
 
@@ -67,42 +68,44 @@ Thirty hours in custody and an arrest in front of his children are not restored
 by a dismissal. Williams had no relationship with the deployer and no notice
 that a search had been run on his license photo.
 
-### F4 · Failure mode — `false positive` + `inference chain`
+### F4 · Failure mode — `false positive`
 
-- **`false positive`.** The search returned the wrong man.
-- **`inference chain`.** A candidate list became a suspect, a lineup built
-  around that candidate became an identification, and the two together became
-  probable cause. Each step relied on the one before.
+The search returned the wrong man as a possible match.
+
+A candidate-return system can be said not to assert identity at all, only
+similarity. If that view is taken, F4 becomes `inference chain` (an accurate
+similarity ranking, built into an identification) and the derived flag becomes
+true. This record codes `false positive` because the system's output, a match
+to the probe image, was wrong.
 
 ### F5 · Reach failure — `reached`
 
-Reached by settlement, with court-retained enforcement. A settlement is not a
-judgment, and no court ruled on the merits.
+Reached by settlement, with court-retained enforcement (see the v1.2 definition
+of `reached`). No court ruled on the merits.
 
 The vendor was not a party, so no theory against the developer was tested.
 Compare RF-001 (vendor disclaims usage oversight) and RF-002 (vendor reached as
-agent).
+agent at the pleading stage).
 
-A later case arising from the same department's use of the same technology was
-dismissed in 2025; see `DEFERRED.md`. Together, the two outcomes suggest that
-the reach in this record came through settlement rather than through settled
-doctrine.
+A later suit arising from the same department's use of the same technology,
+on different facts, was dismissed in 2025; see `DEFERRED.md`.
 
-### F6 · Intervention layer — `deployment rule` + `disclosure` + `model`
+### F6 · Intervention layer — `deployment rule` + `disclosure`
 
 - **`deployment rule`.** The settlement's core: no arrest on a face recognition
   lead without independent evidence. This is the same mechanism RF-001
   identified as missing for ALPR.
-- **`disclosure`.** Face recognition use documented and sent to prosecutors.
-- **`model`.** Probe-image quality and known demographic error differences are
-  model-layer facts. The settlement addresses them through documentation and
-  training rather than accuracy requirements.
+- **`disclosure`.** Face recognition use documented and provided to
+  prosecutors, where it may reach the defense.
+
+`model` was considered and not coded. The settlement addresses known error
+rates through training and documentation, not accuracy requirements.
 
 ### Derived
 
 `model_performed_as_designed` = **false**
 
-The system returned an incorrect match (F4 `false positive`).
+Follows from F4 (`false positive`). See the note under F4.
 
 ---
 
@@ -111,21 +114,19 @@ The system returned an incorrect match (F4 `false positive`).
 | | RF-001 Isaacs | RF-006 Williams |
 |---|---|---|
 | System | ALPR network | Face recognition |
-| Model performed as designed | true | false |
+| System output | accurate | wrong match |
 | Discretion | expanded | expanded |
-| Failure mode | inference chain + absence | false positive + inference chain |
+| Failure mode | inference chain + absence | false positive |
 | Reach | not a state actor · immunity · no defect | reached (settlement) |
 | Key remedy | corroboration before arrest | corroboration before arrest |
 
-The model was right in one case and wrong in the other. The harm, the F2 value
-and the remedy were the same. That is evidence that accuracy is not the layer
-these harms turn on.
+Whether the output was right or wrong, the F2 value and the remedy were the same.
 
 ## Open questions
 
 - The investigative lead report and its stated limits. *(F2.)*
 - The vendor of the search software. *(F5, F6.)*
-- Results of the settlement's audit of cases since 2017. *(F4 scale.)*
+- Results of the settlement's audit. *(F4 scale.)*
 
 ## Not claimed
 

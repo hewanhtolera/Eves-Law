@@ -96,7 +96,7 @@
         "no private right": "Statute governs the conduct but creates no private enforcement",
         "no detection": "Harm structurally undiscoverable by the person harmed",
         "preemption": "Higher jurisdiction has displaced the applicable rule",
-        "reached": "An existing claim survived against the defendant on this theory, at the procedural stage stated in the record"
+        "reached": "An existing claim survived against the defendant on this theory, or produced relief by settlement or judgment, at the procedural stage stated in the record"
       }
     },
     "f6_intervention_layer": {

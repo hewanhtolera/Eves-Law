@@ -11,7 +11,7 @@ exploitation of minors, and AI systems that harm the people who talk to them.
 | Case | System | Why not yet eligible | What would make it eligible |
 |---|---|---|---|
 | Jane Does v. SpaceXAI (formerly xAI) and Stability AI | Grok; Stable Diffusion | Allegations in a complaint only; no U.S. ruling | A ruling on a motion to dismiss, or a U.S. regulatory finding |
-| Character.AI teen-harm suits (FL, CO, NY, TX) | Character.AI chatbots | Settled in principle (reported January 2026) without findings | A public ruling or finding in the record before settlement |
+| *Garcia v. Character Technologies* and related suits (FL, CO, NY, TX) | Character.AI chatbots | **Now appears eligible.** A May 2025 ruling in *Garcia* is in the record; queued for coding | Coding against the ruling itself (tier 1) |
 
 ## Jane Does v. SpaceXAI and Stability AI
 
@@ -39,12 +39,15 @@ Ofcom,
 ## Character.AI teen-harm suits
 
 Suits by families alleging that Character.AI chatbots harmed minors, including
-Megan Garcia's suit over the February 2024 death of her 14-year-old son. Google
-and Character.AI agreed to a mediated settlement in principle in January 2026;
-terms were not disclosed.
+Megan Garcia's suit over the February 2024 death of her 14-year-old son. In
+*Garcia* (M.D. Fla.), a ruling on 21 May 2025 largely denied the motion to
+dismiss; as reported, the court declined at that stage to treat the chatbot's
+output as protected speech and allowed product-liability claims to proceed.
+Google and Character.AI later agreed to a mediated settlement in principle
+(reported January 2026); terms were not disclosed.
 
-Why it matters: if any ruling in the record before settlement addressed whether
-a chatbot's output is a product, or protected speech, it would decide F5 for an
-entire class of `generate` deployments.
+Why it matters: the May 2025 ruling addresses whether a chatbot's output is a
+product or protected speech, which bears on F5 for every `generate`
+deployment. The ruling itself must be read before the case is coded.
 
-Source: Dawn / Reuters, 9 January 2026, <https://www.dawn.com/news/1965918>.
+Source: Dawn / AFP, 9 January 2026, <https://www.dawn.com/news/1965918>.

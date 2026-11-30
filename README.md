@@ -65,7 +65,7 @@ Full definitions and coding rules in `CODEBOOK.md`.
 | RF-002 | Mobley | Employment | Applicant screening | Partly (pleadings) | Yes | Provisional (tier 1) |
 | RF-003 | Lokken | Health insurance | Coverage prediction | Partly (contract only) | Disputed | Provisional (tier 1) |
 | RF-004 | Arroyo | Housing | Tenant screening | No | Yes | Provisional (tier 1) |
-| RF-005 | MiDAS | Public benefits | Fraud determination | Yes, a decade later | No | Provisional (tier 1) |
+| RF-005 | MiDAS | Public benefits | Fraud determination | Partly (settlement, narrower class, a decade later) | No | Provisional (tier 1) |
 | RF-006 | Williams | Law enforcement | Face recognition | Yes (settlement) | No | Provisional (tier 1) |
 
 ## Across the records
@@ -73,24 +73,24 @@ Full definitions and coding rules in `CODEBOOK.md`.
 Patterns visible at six records. These are observations about a small,
 purposive set, not claims about AI harm in general (see `METHOD.md` §5).
 
-- **Accuracy is not the layer these harms turn on.** RF-001 and RF-006 are
+- **Right or wrong output, same harm and same remedy.** RF-001 and RF-006 are
   wrongful arrests coded `expanded` in F2, with the same remedy: corroboration
-  before arrest. The model was right in one and wrong in the other.
+  before arrest. The system's output was accurate in one and a wrong match in
+  the other.
 - **Vendors are reached or not depending on how the deployment is
-  described.** In RF-002 the vendor was "participating in the decision-making
-  process" and was reached as an agent. In RF-004 the deployer had configured
-  the vendor's screen to show staff nothing but a flag, and the vendor was held
-  not to be the proximate cause. In RF-001 the vendor says its clients police
-  usage.
-- **A human in the loop is often a human without judgment.** Four of six
-  records code F2 `replaced` or `expanded` even where F1 shows a human between
-  output and outcome.
-- **Against private deployers, law reached through words or delegation.**
-  RF-003 survived federal preemption only because the insurer had described its
-  own process in writing. RF-002 reached the vendor through delegation.
-  Disclosure is a reach mechanism, not only a courtesy. (Against the state, in
+  described.** In RF-002, at the pleading stage, the vendor was alleged to be
+  "participating in the decision-making process" and the agent theory
+  survived. In RF-004, on a trial record, the landlord chose the criteria, the
+  configuration and the final call, and the vendor was held not to be the
+  proximate cause. In RF-001 the vendor says its clients police usage.
+- **A human in the loop is often a human without independent grounds.** Of
+  the four records with a human between output and outcome, three code F2
+  `expanded`; the fourth (RF-003) is unresolved.
+- **Against private parties, law reached through words or delegation.** RF-003
+  survived federal preemption on the insurer's own written description of its
+  process. RF-002 reached a vendor through delegation. Against the state, in
   RF-005 and RF-006, reach came through a constitutional damages remedy and a
-  settlement.)
+  settlement.
 - **No record yet has `absence` as its primary failure mode.** The
   disconfirmation rule requires one. It is the next gap to fill.
 

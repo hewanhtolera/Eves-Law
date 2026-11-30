@@ -8,6 +8,15 @@ silently revised or withdrawn.
 
 Codebook, method and schema:
 
+- F5 `reached` now also covers relief by settlement or judgment, at a stated
+  stage. Reason: RF-005 and RF-006 were reached by settlement, which the v1.1
+  wording ("survived") did not cover.
+- F3a rule: code the most severe outcome established in the sources; state
+  more severe alleged outcomes in the record. Reason: consistency across
+  RF-003 and RF-005.
+- Open question, not resolved: the derived flag treats any `false positive`
+  as a malfunction, but a false finding can come from a system's design (see
+  RF-005). To be settled in a later version.
 - Derived flag `model_performed_as_designed` may be `unresolved` where the
   parties dispute whether a component malfunctioned. Reason: RF-003, where the
   plaintiffs allege inaccuracy and the defendant disputes use.
@@ -22,10 +31,11 @@ Records:
 - RF-003 (Lokken) — health insurance; first `preemption` finding.
 - RF-004 (Arroyo) — housing; mirror of RF-002, vendor not reached at
   proximate causation.
-- RF-005 (MiDAS) — public benefits; first `decide` primary value; first record
-  where the model did not perform as designed.
-- RF-006 (Williams) — law enforcement; counterpart to RF-001; first `model`
-  value in F6.
+- RF-005 (MiDAS) — public benefits; first `decide` primary value; first
+  `false positive`; first `model` value in F6.
+- RF-006 (Williams) — law enforcement; counterpart to RF-001.
+- All four were fact-checked against their cited sources by a second,
+  independent review before publication; corrections were made before release.
 - Each with a request file in `requests/`.
 - DEFERRED.md: *Woodruff* logged, held out under the spread rule.
 - WATCHLIST.md: two cases tracked (generative image abuse of minors; chatbot

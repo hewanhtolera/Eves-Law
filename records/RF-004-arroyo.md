@@ -4,9 +4,9 @@
 opinion) · **Status** provisional; see `requests/RF-004.md`
 
 Selected as the mirror of RF-002. Both are vendors whose screening output stood
-between a person and an opportunity. In RF-002 the law reached the vendor. Here,
-on a full trial record and an appeal, it did not, and the record names the
-element where it stopped.
+between a person and an opportunity. In RF-002 the law reached the vendor at the
+pleading stage. Here, on a full trial record and an appeal, it did not, and the
+record names the element where it stopped.
 
 ---
 
@@ -22,13 +22,16 @@ section.
 - System: CrimSAFE, a tenant-screening product of CoreLogic Rental Property
   Solutions. Deployer: WinnResidential, the property manager.
 - Mikhail Arroyo suffered a traumatic brain injury in 2015. In April 2016 his
-  mother, Carmen Arroyo, asked to move him into her two-bedroom unit so he could
-  live with her.
+  mother, Carmen Arroyo, asked to move from her one-bedroom apartment to a
+  two-bedroom apartment so that he could live with her.
 - WinnResidential ran Mikhail's application through CrimSAFE, which returned
-  "Record(s) Found." The on-site manager told Ms. Arroyo the application was
-  denied on 26 April 2016.
-- WinnResidential had configured CrimSAFE to suppress the underlying report
-  from on-site staff, and applied its own screening policies.
+  "Record(s) Found." The application was denied on 26 April 2016.
+- By default, each CrimSAFE user is authorised to receive the full data.
+  WinnResidential configured CrimSAFE to "suppress reports from onsite staff"
+  and applied its own screening criteria. WinnResidential's management had the
+  full report.
+- The leasing agent did not follow the system's message to "verify the
+  applicability of these records" before denying the application.
 - The record was a pending Pennsylvania shoplifting charge. Ms. Arroyo learned
   what it was in December 2016. In April 2017 she was told it had been
   withdrawn.
@@ -50,8 +53,10 @@ section.
     not "acting as a mere conduit."
   - **FHA disability claims: affirmed for CoreLogic.**
   - **FCRA: reversed.** A consumer's right to the file depends on furnishing
-    "proper identification," and there was no evidence that it was furnished.
-  - **Connecticut Fair Housing Center: no standing.** An organisation "cannot
+    "proper identification." Ms. Arroyo was told what was needed and there was
+    no evidence it was ever furnished.
+  - **Connecticut Fair Housing Center: no standing.** Quoting *FDA v. Alliance
+    for Hippocratic Medicine*, the court held that an organisation "cannot
     spend its way into standing simply by expending money to gather
     information and advocate against the defendant's action."
 
@@ -60,19 +65,18 @@ section.
 ### F1 · Position — `flag`
 
 CrimSAFE returned a single indicator, "Record(s) Found," against criteria the
-landlord had set. A human, the on-site manager, communicated the denial.
+landlord had set. A human, the leasing agent, denied the application.
 
-### F2 · Discretion — `replaced`
+### F2 · Discretion — `expanded`
 
-The manager could not see the record. The deployer had configured the system so
-that the only thing a human held was the flag. Applying the F2 test: the denial
-could not have survived review on non-AI evidence, because there was no other
-evidence in front of the person who made it. The human step remained; the
-judgment in it did not.
+The F2 test: would the denial have survived review on the non-AI evidence alone?
+No other evidence was weighed. The underlying report existed and management
+held it, but on-site staff could not see it by the landlord's configuration, and
+the agent did not act on the system's own prompt to verify the records'
+applicability. The flag gave the agent cover to deny without that review.
 
-The court's proximate-cause holding treats the landlord as the decision-maker.
-That is a legal conclusion about who is responsible, and this record does not
-dispute it. F2 records what the configuration left the human able to judge.
+`replaced` was considered and not coded: the sources do not show that this
+decision was previously made by a person without the screen.
 
 ### F3 · Stakes — `costly` · `subject` · `unaware`
 
@@ -82,7 +86,7 @@ could not live with his mother and conservator. He did eventually move in.
 **Bearer.** `subject`. The application was made to the deploying landlord.
 
 **Awareness.** Neither the applicant nor his mother knew what the record was
-for eight months, and the FCRA claim to obtain the file failed.
+for eight months.
 
 ### F4 · Failure mode — `inference chain` + `routing`
 
@@ -90,9 +94,9 @@ for eight months, and the FCRA claim to obtain the file failed.
 inference built on it, that the applicant was disqualified from housing, turned
 an unadjudicated, later-withdrawn charge into a denial.
 
-**`routing`.** The information that would have let a human see the inference
-was weak (what the record was) was routed away from the on-site staff by
-configuration, and did not reach the applicant for eight months.
+**`routing`.** By configuration, the report that would have shown what the
+record was did not reach the on-site staff who acted on the flag, and it did
+not reach the applicant for eight months.
 
 ### F5 · Reach failure — `element missing`
 
@@ -101,29 +105,28 @@ Named elements:
 - **Proximate causation (FHA).** The vendor was within the statute's reach, but
   not the cause of the denial, because a landlord could not reasonably believe
   the vendor made its decisions.
-- **Proper identification (FCRA).** The disclosure claim failed at a
-  procedural element of the consumer's request.
+- **Proper identification (FCRA).** The disclosure claim failed because the
+  identification the statute requires was not furnished.
 - **Standing (organisational plaintiff).**
 
-**Comparison with RF-002.** Workday was reached as an agent because it was
-alleged to be "participating in the decision-making process." CoreLogic was
-not reached because, in law, the landlord made the decision. In both cases the
-vendor built the screen; the difference is how the deployment was described.
-In this record, the deployer's choice to hide the underlying report from its own
-staff is what made the decision look like the landlord's. The same
-configuration that removed human judgment (F2) is what kept the vendor outside
-the causal chain (F5).
+**Comparison with RF-002.** At the pleading stage, Workday was alleged to be
+"participating in the decision-making process" and the agent theory survived.
+CoreLogic, on a trial record, was held not to be the proximate cause, because
+the landlord made the decisions: it chose the criteria, chose the
+configuration, and made the final call. In both cases the vendor built the
+screen. What differed was how the deployment, and the vendor's role in it, was
+described to the court.
 
 ### F6 · Intervention layer — `configuration` + `disclosure` + `liability allocation`
 
 - **`configuration`.** A flag-only output, with the underlying record hidden
-  from the person deciding, should not be an available setting for housing
+  from the person acting on it, should not be an available setting for housing
   decisions.
 - **`disclosure`.** The applicant should receive the specific record and the
-  criterion it triggered, at the time of the decision, without a procedural
-  precondition that defeats the request.
-- **`liability allocation`.** Where a vendor's output is the only information a
-  decision-maker holds, responsibility for that output should not depend on
+  criterion it triggered at the time of the decision, without having to
+  request the file.
+- **`liability allocation`.** Where a vendor's output is the only information
+  the person deciding holds, responsibility for that output should not turn on
   whether the landlord "reasonably believed" the vendor was deciding.
 
 ### Derived
@@ -136,9 +139,8 @@ The record was real and the system reported it as configured.
 
 ## Open questions
 
-- The district court's findings on what CrimSAFE's criteria and default
-  settings were, and who chose the suppression setting. *(F2, F6
-  configuration.)*
+- The district court's findings of fact in full, including how often
+  WinnResidential's staff verified flagged records in practice. *(F2.)*
 - Whether further review is sought. *(F5.)*
 
 ## Not claimed

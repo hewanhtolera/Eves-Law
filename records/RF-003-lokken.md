@@ -19,7 +19,7 @@ the framing of this section.
 **Established (court record and official report):**
 
 - *Estate of Gene B. Lokken et al. v. UnitedHealth Group, Inc. et al.*,
-  No. 23-cv-3514 (JRT/DJF) (D. Minn.). Judge John R. Tunheim.
+  No. 23-cv-3514 (JRT/SGE; formerly JRT/DJF) (D. Minn.). Judge John R. Tunheim.
 - Plaintiffs are Medicare Advantage members, or their estates, who sought
   coverage for post-acute care and were denied. Defendants are UnitedHealth
   Group, UnitedHealthcare and naviHealth, a UnitedHealth subsidiary.
@@ -38,8 +38,9 @@ the framing of this section.
     staff" and "physicians," with no mention of AI. The court would "only be
     required to investigate whether UHC complied with its own written
     documents," applying "basic contract principles."
-- Discovery is ongoing through 2026; scheduling orders were entered in May and
-  September 2026.
+- Scheduling orders were entered on 4 and 21 May 2026 and 18 September 2026.
+  The September order (Doc. 211) sets the close of fact discovery at
+  26 April 2027 and a trial-ready date of about 7 February 2028.
 - 17 October 2024: the U.S. Senate Permanent Subcommittee on Investigations
   (majority staff) reported that UnitedHealthcare's prior authorization denial
   rate for post-acute care rose from 10.9% in 2020 to 16.3% in 2021 and 22.7%
@@ -52,7 +53,7 @@ the framing of this section.
   length of stay, but that decisions cannot rest on larger data sets alone
   without the patient's individual circumstances, and services cannot be
   terminated without reassessing the patient.
-- UHC denies using nH Predict to make coverage decisions.
+- UHC denies any use of nH Predict.
 
 **Alleged (not established):**
 
@@ -75,21 +76,22 @@ denial. A human formally stood between output and outcome, so the position is
 surfacing an existing item. It is not coded, because the estimate's function in
 the chain was to mark a patient for a coverage decision.
 
-### F2 · Discretion — `replaced` (as alleged)
+### F2 · Discretion — `unresolved`
 
-If the allegation that employees had to follow the estimate is proved, the
-human step existed on paper and the decision was the model's. That is
-`replaced`, even though F1 is `flag`. The combination is the finding: a
-reviewer in the loop who could not depart from the output.
+The candidate value is `replaced`. If the allegation that employees had to
+follow the estimate is proved, the human step existed on paper and the decision
+was the model's: a reviewer in the loop who could not depart from the output.
+But the allegation is pleaded, not established, and UHC denies any use of the
+tool, so the field is not coded until discovery settles it. If reviewers
+routinely departed from the estimate, F2 becomes `expanded` or `none`.
 
-This is the field most exposed to discovery. If reviewers routinely departed
-from the estimate, F2 becomes `expanded` or `none`.
+### F3 · Stakes — `costly` · `subject` · `unaware`
 
-### F3 · Stakes — `irreversible` · `subject` · `unaware`
-
-**Reversibility.** Post-acute care not received cannot be received later. The
-court accepted, for exhaustion purposes, alleged harms including worsening
-injuries and death. Out-of-pocket costs are compensable; the rest is not.
+**Reversibility.** `costly`, the most severe outcome established: plaintiffs
+were denied coverage for post-acute care and went without it or paid for it.
+Worsening injuries and death are alleged, and were accepted only as
+allegations for the purpose of waiving exhaustion. If established, the field
+moves to `irreversible`.
 
 **Bearer.** `subject`. Members had a contractual relationship with the insurer.
 
@@ -101,8 +103,7 @@ estimate was operating on them.
 
 The candidate value is `false positive`: an estimate that a patient no longer
 needed care, when they did. The appeal reversal rate is consistent with that,
-but it is pleaded, not established, and UHC disputes that the tool was used as
-alleged. Coded `unresolved` until discovery settles it.
+but it is pleaded, not established, and UHC denies any use of the tool. Coded `unresolved` until discovery settles it.
 
 `absence` was considered and is not coded. A check existed (the appeals
 process), and the reversal rate suggests it worked when used. Whether it was
@@ -123,10 +124,10 @@ through the insurer's own words.
 
 None of this is a judgment.
 
-**General result.** Where federal law occupies the field, the remaining hook is
-the deployer's own representations. A deployer that disclosed nothing about
-how decisions are made would have offered no hook at all. This makes
-`disclosure` a reach mechanism, not only a notice to subjects.
+**Observation.** In this record, once federal law displaced the state
+standards, the surviving claims rested on the deployer's own description of its
+process. Here, disclosure functioned as a reach mechanism, not only as notice to
+subjects.
 
 ### F6 · Intervention layer — `deployment rule` + `disclosure`
 
@@ -145,8 +146,8 @@ as one input, would remove the individual assessment that Medicare requires.
 
 `model_performed_as_designed` = **unresolved**
 
-Follows from F4. Plaintiffs allege the model was inaccurate; UHC disputes how
-it was used.
+Follows from F4. Plaintiffs allege the model was inaccurate; UHC denies any use
+of it.
 
 ---
 
@@ -174,6 +175,11 @@ Primary:
   <https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Lokken_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf>
 - Scheduling Order, 18 September 2026.
   <https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Estate-of-Gene-B.-Lokken-The-et-al-v.-UnitedHealth-Group-Inc.-et-al_2026.09.18_SCHEDULING-ORDER.pdf>
+
+Docket (Georgetown Health Care Litigation Tracker, including the May 2026
+scheduling orders):
+
+- <https://litigationtracker.law.georgetown.edu/>
 
 Official report:
 

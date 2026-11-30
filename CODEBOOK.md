@@ -108,6 +108,10 @@ The `subject` is the person the system operated on. Distinguish from `user`,
 the person operating it. Where the subject had no relationship of any kind with
 the deploying organisation, code `third party`.
 
+**Rule for F3a (v1.2).** Code the most severe outcome established in the
+sources. Where a more severe outcome is alleged but not established, code the
+established one and state the alleged one in the record.
+
 **F3c — Awareness:** `informed` · `unaware`
 
 Whether the bearer knew the system was operating on them and had any mechanism
@@ -169,7 +173,7 @@ reaching this harm?
 | `no private right` | A statute governs the conduct but creates no private enforcement |
 | `no detection` | The harm is structurally undiscoverable by the person harmed |
 | `preemption` | A higher jurisdiction has displaced the applicable rule |
-| `reached` | An existing claim survived against the defendant on this theory, at the procedural stage stated in the record |
+| `reached` | An existing claim survived against the defendant on this theory, or produced relief by settlement or judgment, at the procedural stage stated in the record |
 
 **Coding note.** Name the element, not the mood. "The law is inadequate" is a
 complaint. "Fails at the commercial-use element" tells a drafter which sentence
