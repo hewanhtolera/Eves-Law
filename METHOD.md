@@ -1,6 +1,6 @@
 # Method
 
-**Version 1.0 · 25 September 2026**
+**Version 1.2 · 30 November 2026**
 
 This document states how cases enter the dataset and how they are coded. It is
 published before the dataset is complete so that inclusion cannot be adjusted
@@ -34,6 +34,11 @@ Selection is governed by two standing rules, adopted in advance:
 value or a sector. The scheme's claim is that it travels; a dataset
 concentrated in one deployment type cannot support that claim.
 
+Since v1.1 permits two F1 values, the rule counts the **first** F1 value coded
+for each record (the earlier position in the chain). Counting both would make
+`flag`, which completes most chains, exceed one third in almost any dataset.
+*(Clarified in v1.2.)*
+
 **Disconfirmation rule.** The dataset must include cases whose coding
 exonerates a developer, cases where `absence` is the primary F4 value, and
 cases where the appropriate F6 layer is `model`. A scheme that returns the same
@@ -58,6 +63,11 @@ alongside it in `requests/`. A record is upgraded when documents return, and
 the change is logged.
 
 **No record is published on a single source.**
+
+**Watchlist.** Cases that matter to the project but do not yet meet §1 —
+usually because the only account is a complaint — are listed in
+`records/WATCHLIST.md` with what would make them eligible. They are not coded.
+*(Added in v1.2.)*
 
 ## 4. Coding procedure
 

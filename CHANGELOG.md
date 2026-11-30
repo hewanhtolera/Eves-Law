@@ -4,6 +4,38 @@ All changes to the codebook, the method, or a published record are recorded
 here with a date and a reason. Records are corrected in place and never
 silently revised or withdrawn.
 
+## [1.2] — 2026-11-30
+
+Codebook, method and schema:
+
+- Derived flag `model_performed_as_designed` may be `unresolved` where the
+  parties dispute whether a component malfunctioned. Reason: RF-003, where the
+  plaintiffs allege inaccuracy and the defendant disputes use.
+- METHOD §2: the spread rule counts the first F1 value coded for each record.
+  Reason: v1.1 permits two F1 values, and counting both would let `flag`
+  exceed one third in almost any dataset. No published coding changed.
+- METHOD §2: `records/WATCHLIST.md` added for cases that do not yet meet the
+  inclusion criteria.
+
+Records:
+
+- RF-003 (Lokken) — health insurance; first `preemption` finding.
+- RF-004 (Arroyo) — housing; mirror of RF-002, vendor not reached at
+  proximate causation.
+- RF-005 (MiDAS) — public benefits; first `decide` primary value; first record
+  where the model did not perform as designed.
+- RF-006 (Williams) — law enforcement; counterpart to RF-001; first `model`
+  value in F6.
+- Each with a request file in `requests/`.
+- DEFERRED.md: *Woodruff* logged, held out under the spread rule.
+- WATCHLIST.md: two cases tracked (generative image abuse of minors; chatbot
+  harm to teenagers).
+
+Tools:
+
+- `tools/validate.py` checks every row against the schema, the spread rule
+  and the derived flag, and reports gaps under the disconfirmation rule.
+
 ## [1.1] — 2026-10-24
 
 Prepared 24 October 2026; published 30 November 2026.

@@ -2,7 +2,7 @@
 
 *A coding scheme of the Eve's Law project · Hewan Tolera*
 
-**Version 1.1 · 24 October 2026**
+**Version 1.2 · 30 November 2026**
 
 A coding scheme for recording where an AI deployment caused harm that existing
 law could not reach, and which regulatory mechanism would have reached it.
@@ -223,9 +223,14 @@ This is not a coded judgment; it follows from F4. It is recorded separately
 because the distribution of this flag across the dataset is the scheme's
 central empirical claim.
 
+**`unresolved` (v1.2).** Where F4 is `unresolved` because the parties dispute
+whether a component malfunctioned, the flag is `unresolved` too. Where F4 is
+`unresolved` for another reason and no party alleges a malfunction (as in
+RF-002), the flag may still be `true`.
+
 ---
 
 ## Citation
 
-Cite as: Tolera, H. (2026). *The Reach Failure Codebook*, v1.1. Eve's Law. Licensed CC BY 4.0. Attribution
+Cite as: Tolera, H. (2026). *The Reach Failure Codebook*, v1.2. Eve's Law. Licensed CC BY 4.0. Attribution
 required. See `CITATION.cff`.

@@ -5,7 +5,7 @@
 A coded dataset of AI deployment harms that existing law could not reach, and
 of the regulatory mechanism that would have reached each one.
 
-**Status:** v1.1 codebook, 2 records. Active.
+**Status:** v1.2 codebook, 6 records across 5 sectors. Active.
 **DOI:** [10.5281/zenodo.22966983](https://doi.org/10.5281/zenodo.22966983)
 
 
@@ -37,10 +37,11 @@ framework can only recommend restriction.
 |---|---|
 | `CODEBOOK.md` | The coding scheme. Canonical, versioned. |
 | `METHOD.md` | Inclusion criteria, source tiers, coding procedure, limitations. |
-| `records/` | One file per coded case. |
+| `records/` | One file per coded case, plus `DEFERRED.md` (eligible, held out under the spread rule) and `WATCHLIST.md` (not yet eligible). |
 | `data/records.csv` | The coded rows, machine-readable. |
 | `data/schema.json` | Field definitions and permitted values. |
 | `requests/` | Records and document requests drafted against provisional records. |
+| `tools/validate.py` | Checks every coded row against the schema and the selection rules. |
 | `CHANGELOG.md` | Every change to the codebook or a published record. |
 
 ## The scheme
@@ -58,10 +59,40 @@ Full definitions and coding rules in `CODEBOOK.md`.
 
 ## Records
 
-| ID | Subject | System | Status |
-|---|---|---|---|
-| RF-001 | Isaacs | ALPR network | Provisional (tier 2) |
-| RF-002 | Mobley | Applicant screening | Provisional (tier 1) |
+| ID | Subject | Sector | System | Law reached? | Model performed as designed | Status |
+|---|---|---|---|---|---|---|
+| RF-001 | Isaacs | Law enforcement | ALPR network | No | Yes | Provisional (tier 2) |
+| RF-002 | Mobley | Employment | Applicant screening | Partly (pleadings) | Yes | Provisional (tier 1) |
+| RF-003 | Lokken | Health insurance | Coverage prediction | Partly (contract only) | Disputed | Provisional (tier 1) |
+| RF-004 | Arroyo | Housing | Tenant screening | No | Yes | Provisional (tier 1) |
+| RF-005 | MiDAS | Public benefits | Fraud determination | Yes, a decade later | No | Provisional (tier 1) |
+| RF-006 | Williams | Law enforcement | Face recognition | Yes (settlement) | No | Provisional (tier 1) |
+
+## Across the records
+
+Patterns visible at six records. These are observations about a small,
+purposive set, not claims about AI harm in general (see `METHOD.md` §5).
+
+- **Accuracy is not the layer these harms turn on.** RF-001 and RF-006 are
+  wrongful arrests coded `expanded` in F2, with the same remedy: corroboration
+  before arrest. The model was right in one and wrong in the other.
+- **Vendors are reached or not depending on how the deployment is
+  described.** In RF-002 the vendor was "participating in the decision-making
+  process" and was reached as an agent. In RF-004 the deployer had configured
+  the vendor's screen to show staff nothing but a flag, and the vendor was held
+  not to be the proximate cause. In RF-001 the vendor says its clients police
+  usage.
+- **A human in the loop is often a human without judgment.** Four of six
+  records code F2 `replaced` or `expanded` even where F1 shows a human between
+  output and outcome.
+- **Against private deployers, law reached through words or delegation.**
+  RF-003 survived federal preemption only because the insurer had described its
+  own process in writing. RF-002 reached the vendor through delegation.
+  Disclosure is a reach mechanism, not only a courtesy. (Against the state, in
+  RF-005 and RF-006, reach came through a constitutional damages remedy and a
+  settlement.)
+- **No record yet has `absence` as its primary failure mode.** The
+  disconfirmation rule requires one. It is the next gap to fill.
 
 ## How to use this
 
