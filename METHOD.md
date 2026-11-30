@@ -37,7 +37,7 @@ concentrated in one deployment type cannot support that claim.
 **Disconfirmation rule.** The dataset must include cases whose coding
 exonerates a developer, cases where `absence` is the primary F4 value, and
 cases where the appropriate F6 layer is `model`. A scheme that returns the same
-finding regardless of input is not an instrument.
+finding regardless of input is not measuring anything.
 
 Where an eligible case would violate the spread rule, it is logged in
 `records/DEFERRED.md` rather than dropped, so the exclusion is visible.

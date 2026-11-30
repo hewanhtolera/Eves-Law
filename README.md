@@ -3,9 +3,9 @@
 **The Reach Failure Codebook and its coded case record.**
 
 A coded dataset of AI deployment harms that existing law could not reach, and
-of the regulatory instrument that would have reached each one.
+of the regulatory mechanism that would have reached each one.
 
-**Status:** v1.0 codebook, 1 record. Active.
+**Status:** v1.1 codebook, 2 records. Active.
 **DOI:** [10.5281/zenodo.22966983](https://doi.org/10.5281/zenodo.22966983)
 
 
@@ -40,7 +40,7 @@ framework can only recommend restriction.
 | `records/` | One file per coded case. |
 | `data/records.csv` | The coded rows, machine-readable. |
 | `data/schema.json` | Field definitions and permitted values. |
-| `requests/` | Public-records requests filed against provisional records. |
+| `requests/` | Records and document requests drafted against provisional records. |
 | `CHANGELOG.md` | Every change to the codebook or a published record. |
 
 ## The scheme
@@ -51,8 +51,8 @@ Six fields. Two are not present in existing AI-harm taxonomies.
 - **F2 Discretion** *(novel)* — what the system did to the judgment of the person holding power
 - **F3 Stakes** — reversibility, bearer, awareness
 - **F4 Failure mode** — including `absence` *(novel value)*
-- **F5 Reach failure** — the specific doctrinal element that fails
-- **F6 Intervention layer** — where a fix would bind
+- **F5 Reach failure** — the specific doctrinal element that fails, or `reached` where law worked
+- **F6 Intervention layer** — where a fix would apply
 
 Full definitions and coding rules in `CODEBOOK.md`.
 
@@ -61,6 +61,7 @@ Full definitions and coding rules in `CODEBOOK.md`.
 | ID | Subject | System | Status |
 |---|---|---|---|
 | RF-001 | Isaacs | ALPR network | Provisional (tier 2) |
+| RF-002 | Mobley | Applicant screening | Provisional (tier 1) |
 
 ## How to use this
 
@@ -74,7 +75,8 @@ Stated in full in `METHOD.md` §5. In short: single coder, no inter-coder
 reliability established, purposive rather than random selection, U.S. law only,
 and a visibility bias that cannot be corrected from public sources.
 
-No record asserts liability or fault. Records locate where a duty is absent.
+No record asserts liability or fault. Records locate where a duty is absent,
+and where one was found.
 
 ## Citation
 
@@ -86,8 +88,8 @@ Codebook, method, and records: CC BY 4.0. Attribution required.
 
 ## Naming
 
-**Eve's Law** is the project. **The Reach Failure Codebook** is the instrument
-inside it, and records carry `RF-` identifiers. The project name travels; the
-instrument name is what a committee, a filing, or a procurement officer cites.
+**Eve's Law** is the project. **The Reach Failure Codebook** is the coding
+scheme inside it, and records carry `RF-` identifiers. The project name travels; the
+codebook name is what a committee, a filing, or a procurement officer cites.
 Keeping them separate means the analysis can be quoted by parties who would not
 quote the project.

@@ -1,11 +1,11 @@
 # The Reach Failure Codebook
 
-*An instrument of the Eve's Law project · Hewan Tolera*
+*A coding scheme of the Eve's Law project · Hewan Tolera*
 
-**Version 1.0 · 25 September 2026**
+**Version 1.1 · 24 October 2026**
 
 A coding scheme for recording where an AI deployment caused harm that existing
-law could not reach, and which regulatory instrument would have reached it.
+law could not reach, and which regulatory mechanism would have reached it.
 
 This document is canonical. It is versioned and never silently edited; all
 changes are recorded in `CHANGELOG.md` with a date and a reason. Cite the
@@ -30,8 +30,8 @@ Two layers.
 deployment in any sector and does not change when the subject matter changes.
 
 **The domain layer** is case selection — which harms are coded first. It is
-swappable. Narrowing it proves the instrument; broadening it dilutes the
-instrument. See `METHOD.md` for the current inclusion criteria.
+swappable. Narrowing it proves the coding scheme; broadening it dilutes the
+coding scheme. See `METHOD.md` for the current inclusion criteria.
 
 ---
 
@@ -40,7 +40,7 @@ instrument. See `METHOD.md` for the current inclusion criteria.
 **Question:** What did the system's output do, structurally, in the chain of
 action?
 
-**Values (select one):**
+**Values (select one; select a second only where the output did both):**
 
 | Code | Meaning |
 |---|---|
@@ -169,11 +169,18 @@ reaching this harm?
 | `no private right` | A statute governs the conduct but creates no private enforcement |
 | `no detection` | The harm is structurally undiscoverable by the person harmed |
 | `preemption` | A higher jurisdiction has displaced the applicable rule |
+| `reached` | An existing claim survived against the defendant on this theory, at the procedural stage stated in the record |
 
 **Coding note.** Name the element, not the mood. "The law is inadequate" is a
 complaint. "Fails at the commercial-use element" tells a drafter which sentence
 to change. Where `element missing` is coded, the specific element **must** be
 named in the record.
+
+**Coding note on `reached`.** Required by the disconfirmation rule
+(`METHOD.md` §2): a scheme that cannot record law working cannot show that it
+distinguishes cases. `reached` may be coded alongside failure values where some
+theories failed and others survived. State the procedural stage. Surviving a
+motion to dismiss is not a judgment, and the record must say so.
 
 **Interpretive rule.** A harm category with near-zero filings is evidence of
 reach failure, not evidence of low harm. Litigation volume measures legal
@@ -183,11 +190,11 @@ availability, not incidence.
 
 ## F6 · INTERVENTION LAYER
 
-**Question:** Where would a fix actually bind?
+**Question:** Where would a fix actually apply?
 
 **Values (select all that apply):**
 
-| Code | Binds via |
+| Code | Applies via |
 |---|---|
 | `model` | Training, evaluation, or accuracy requirements |
 | `configuration` | Settings within an existing deployment |
@@ -198,7 +205,7 @@ availability, not incidence.
 | `disclosure` | Notice to subjects, or publication of a failure analysis |
 | `enforcement authority` | Granting a regulator or AG power to act |
 
-**Coding note.** The layer selects the instrument. Most findings do not resolve
+**Coding note.** The layer selects the mechanism. Most findings do not resolve
 to legislation, and recording that is what makes the analysis usable by
 procurement officers and agency counsel rather than only by advocates.
 
@@ -220,5 +227,5 @@ central empirical claim.
 
 ## Citation
 
-Cite as: Tolera, H. (2026). *The Reach Failure Codebook*, v1.0. Eve's Law. Licensed CC BY 4.0. Attribution
+Cite as: Tolera, H. (2026). *The Reach Failure Codebook*, v1.1. Eve's Law. Licensed CC BY 4.0. Attribution
 required. See `CITATION.cff`.

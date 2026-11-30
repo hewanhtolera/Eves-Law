@@ -1,7 +1,7 @@
 # RF-001 · Isaacs
 
 **Coded** 2026-09-25 · **Codebook** v1.0 · **Source tier** 2 (sworn testimony)
-· **Status** provisional — records request filed, see `requests/RF-001.md`
+· **Status** provisional — records request drafted, not yet filed, see `requests/RF-001.md`
 
 ---
 
@@ -120,7 +120,7 @@ misses this case.
 
 ## Remedy map
 
-| Finding | Binds at | Instrument | Who can act |
+| Finding | Applies at | Mechanism | Who can act |
 |---|---|---|---|
 | No corroboration required before arrest | Deployment | Use policy, state statute | Agency head, legislature |
 | Hit-to-charge reasoning unlogged | Audit | Regulation + AG enforcement | State AG, regulator |

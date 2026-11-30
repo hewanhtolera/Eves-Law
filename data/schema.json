@@ -1,7 +1,7 @@
 {
   "schema": "reach-failure-codebook",
-  "version": "1.0",
-  "updated": "2026-09-25",
+  "version": "1.1",
+  "updated": "2026-10-24",
   "license": "CC-BY-4.0",
   "multi_value_separator": ";",
   "universal_value": {
@@ -10,7 +10,7 @@
   "fields": {
     "f1_position": {
       "label": "Position",
-      "cardinality": "one",
+      "cardinality": "one_or_two",
       "question": "What did the system's output do, structurally, in the chain of action?",
       "values": {
         "retrieve": "Returned matching records from a store in response to a query",
@@ -19,7 +19,8 @@
         "generate": "Produced new content",
         "distribute": "Selected who received something",
         "decide": "Produced an outcome applied without human review"
-      }
+      },
+      "note": "Select one value; select a second only where the output did both (e.g. retrieve;flag)."
     },
     "f2_discretion": {
       "label": "Discretion",
@@ -72,7 +73,9 @@
         "taxonomy gap": "Harm outside the categories the system recognised",
         "absence": "Harm occurred because no system was watching where one was available, affordable and effective"
       },
-      "novel_values": ["absence"],
+      "novel_values": [
+        "absence"
+      ],
       "absence_threshold": [
         "Capability technically available at the time",
         "Low cost relative to the harm",
@@ -92,7 +95,8 @@
         "safe harbor": "Statutory immunity applies",
         "no private right": "Statute governs the conduct but creates no private enforcement",
         "no detection": "Harm structurally undiscoverable by the person harmed",
-        "preemption": "Higher jurisdiction has displaced the applicable rule"
+        "preemption": "Higher jurisdiction has displaced the applicable rule",
+        "reached": "An existing claim survived against the defendant on this theory, at the procedural stage stated in the record"
       }
     },
     "f6_intervention_layer": {
@@ -125,7 +129,7 @@
     },
     "status": {
       "values": {
-        "provisional": "Coded at tier 2 or 3; records request outstanding",
+        "provisional": "One or more documents needed to settle a field are outstanding; see the record's request file",
         "confirmed": "Coded against primary documents"
       }
     }
